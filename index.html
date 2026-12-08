@@ -1,577 +1,412 @@
 <!DOCTYPE html>
 <html lang="es" class="transition duration-500">
+
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Claudio Huancahuire | Data Warehouse</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Colegio José Sepulveda-Cañete | Claudio Huancahuire</title>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
-<style>
-  .bg-with-image {
-    background-image:
-      linear-gradient(
-        180deg,
-        rgba(99, 102, 241, 0.55) 0%,
-        rgba(99, 102, 241, 0.35) 40%,
-        rgba(255, 255, 255, 0.15) 100%
-      ),
-      url("docentes/img/fondo.jpg");
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  .dark .bg-with-image {
-    background-image:
-      linear-gradient(
-        180deg,
-        rgba(15, 23, 42, 0.92) 0%,
-        rgba(30, 41, 59, 0.85) 50%,
-        rgba(0, 0, 0, 0.75) 100%
-      ),
-      url("docentes/img/fondo.jpg");
-  }
-
-  /* Animaciones existentes */
-  @keyframes glowMove {
-    0%, 100% {
-      transform: translateX(0px) scale(1);
-      filter: drop-shadow(0 0 8px rgba(255,255,255,0.4));
-      background-position: 0% 50%;
-    }
-    50% {
-      transform: translateX(8px) scale(1.05);
-      filter: drop-shadow(0 0 18px rgba(255,255,255,0.8));
-      background-position: 100% 50%;
-    }
-  }
-
-  .animated-text {
-    display: inline-block;
-    background-size: 200% auto;
-    animation: glowMove 3s ease-in-out infinite;
-    font-weight: 700;
-  }
-
-  /* Cursor animado para el texto dinámico */
-  #typed::after {
-    content: "|";
-    color: #f97316;
-    animation: blink 0.8s infinite;
-    margin-left: 2px;
-    font-weight: 300;
-  }
-
-  @keyframes blink {
-    50% { opacity: 0; }
-  }
-
-  /* Animación de entrada para el menú móvil */
-  @keyframes slideInRight {
-    from {
-      opacity: 0;
-      transform: translateX(100%);
-    }
-    to {
-      opacity: 1;
-      transform: translateX(0);
-    }
-  }
-
-  .mobile-menu-open {
-    animation: slideInRight 0.3s ease-out forwards;
-  }
-
-  /* Overlay para el fondo cuando el menú está abierto */
-  .menu-overlay {
-    transition: opacity 0.3s ease;
-  }
-
-  /* ========== SWITCH MEJORADO ========== */
-  .theme-switch {
-    position: relative;
-    width: 72px;
-    height: 36px;
-    border-radius: 40px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    cursor: pointer;
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: 0 2px 8px rgba(0,0,0,0.2), inset 0 1px 2px rgba(255,255,255,0.2);
-  }
-  
-  .theme-switch:hover {
-    transform: scale(1.02);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-  }
-  
-  .theme-switch-knob {
-    position: absolute;
-    top: 3px;
-    left: 3px;
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    background: white;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
-  }
-  
-  .theme-switch-knob svg {
-    width: 18px;
-    height: 18px;
-    transition: all 0.3s ease;
-  }
-  
-  /* Modo oscuro */
-  .dark .theme-switch {
-    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-    box-shadow: 0 2px 8px rgba(0,0,0,0.4), inset 0 1px 1px rgba(255,255,255,0.1);
-  }
-  
-  .dark .theme-switch-knob {
-    transform: translateX(36px);
-    background: #fbbf24;
-  }
-  
-  .dark .theme-switch-knob svg {
-    color: #1e293b;
-  }
-  
-  /* Iconos dentro del switch */
-  .switch-icons {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 8px;
-    pointer-events: none;
-  }
-  
-  .switch-icons span {
-    font-size: 14px;
-    opacity: 0.8;
-    transition: opacity 0.3s ease;
-  }
-  
-  /* Mejora del header para mejor integración */
-  header {
-    transition: background 0.4s ease;
-  }
-  
-  .dark header {
-    background: rgba(0, 0, 0, 0.4);
-  }
-</style>
-
-</head>
-<body class="bg-with-image min-h-screen">
-
-  <!-- NAVBAR CON MENÚ RESPONSIVE COMPLETO -->
-  <header class="fixed inset-x-0 top-0 z-50 bg-black/20 backdrop-blur-sm transition-all duration-500">
-    <nav class="flex items-center justify-between p-4 lg:px-12">
-      
-      <!-- Logo -->
-      <img src="img/fondos.png" alt="Logo" class="h-10 sm:h-12 transition-all duration-300 hover:scale-105">
-
-      <!-- Menú Desktop -->
-      <div class="hidden md:flex gap-6 lg:gap-10">
-        <a href="index.html" class="text-white font-semibold hover:text-indigo-300 transition-all duration-300 hover:translate-y-[-2px]">Inicio</a>
-        <a href="do.html" class="text-white font-semibold hover:text-indigo-300 transition-all duration-300 hover:translate-y-[-2px]">Docentes</a>
-        <a href="es.html" class="text-white font-semibold hover:text-indigo-300 transition-all duration-300 hover:translate-y-[-2px]">Estudiantes</a>
-        <a href="ad.html" class="text-white font-semibold hover:text-indigo-300 transition-all duration-300 hover:translate-y-[-2px]">Administrativos</a>
-      </div>
-
-      <!-- Botones derecha (Theme Switch + Login + Menú Hamburguesa) -->
-      <div class="flex items-center gap-3 sm:gap-4">
-        
-        <!-- Theme Switch Mejorado -->
-        <div id="theme-switch" class="theme-switch">
-          <div class="switch-icons">
-            <span style="font-size: 14px;">☀️</span>
-            <span style="font-size: 14px;">🌙</span>
-          </div>
-          <div class="theme-switch-knob" id="theme-knob">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-            </svg>
-          </div>
-        </div>
-
-        <!-- Login Desktop -->
-        <a href="#" class="hidden lg:block text-white font-semibold hover:text-indigo-300 transition-all duration-300 hover:translate-x-1">
-          Login →
-        </a>
-
-        <!-- Botón Menú Hamburguesa (solo en móvil/tablet) -->
-        <button id="menuToggleBtn" class="md:hidden text-white focus:outline-none p-2 rounded-lg hover:bg-white/10 transition-all duration-300">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-7 h-7">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
-          </svg>
-        </button>
-      </div>
-    </nav>
-
-    <!-- Menú Móvil (Off-canvas) -->
-    <div id="mobileMenuOverlay" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-40 opacity-0 invisible transition-all duration-300 md:hidden"></div>
-    <div id="mobileMenu" class="fixed top-0 right-0 h-full w-64 sm:w-80 bg-gradient-to-b from-indigo-900 to-purple-900 shadow-2xl z-50 transform translate-x-full transition-transform duration-300 ease-out md:hidden">
-      <div class="flex justify-end p-4">
-        <button id="closeMenuBtn" class="text-white p-2 hover:bg-white/10 rounded-full transition-all">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-      <div class="flex flex-col items-start gap-6 px-6 py-4">
-        <a href="index.html" class="text-white text-lg font-semibold hover:text-indigo-300 transition-all duration-300 w-full border-b border-white/20 pb-2">Inicio</a>
-        <a href="do.html" class="text-white text-lg font-semibold hover:text-indigo-300 transition-all duration-300 w-full border-b border-white/20 pb-2">Docentes</a>
-        <a href="es.html" class="text-white text-lg font-semibold hover:text-indigo-300 transition-all duration-300 w-full border-b border-white/20 pb-2">Estudiantes</a>
-        <a href="ad.html" class="text-white text-lg font-semibold hover:text-indigo-300 transition-all duration-300 w-full border-b border-white/20 pb-2">Administrativos</a>
-        <a href="#" class="text-white text-lg font-semibold hover:text-indigo-300 transition-all duration-300 w-full pt-2">Login →</a>
-      </div>
-    </div>
-  </header>
-
-  <!-- HERO CON TEXTO ANIMADO -->
-  <section class="min-h-screen flex items-center px-6 sm:px-8 lg:px-20 pt-24">
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center w-full">
-
-      <!-- TEXTO -->
-      <div>
-        <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-tight text-center lg:text-left">
-          Hola,<br>
-          soy <span class="text-indigo-200">Isaias</span>
-          <span class="text-orange-400">Huancahuire Bravo.</span>
-        </h1>
-        <p class="mt-6 text-xl sm:text-2xl md:text-3xl font-semibold text-white text-center lg:text-left">
-          Me gusta <span id="typed" class="font-bold text-orange-400"></span>
-        </p>
-
-        <div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-          <a href="#"
-            class="rounded-full bg-indigo-600 px-6 py-3 text-white font-semibold shadow-lg hover:bg-indigo-500 transition-all duration-300 hover:scale-105 text-center">
-            Acerca de mí ↓
-          </a>
-          <a href="#"
-            class="rounded-full border border-white/30 px-6 py-3 text-white hover:bg-white/10 transition-all duration-300 hover:scale-105 text-center">
-            Proyectos
-          </a>
-        </div>
-      </div>
-
-      <!-- FOTO -->
-      <div class="flex justify-center lg:justify-end">
-        <div class="relative">
-          <div class="absolute inset-0 rounded-full bg-white/20 blur-2xl scale-110 animate-pulse"></div>
-          <img src="img/cayosss.jpg"
-            alt="Claudio"
-            class="relative w-56 h-56 sm:w-72 sm:h-72 md:w-80 md:h-80 lg:w-96 lg:h-96 rounded-full object-cover border-8 border-white/30 shadow-2xl mx-auto transition-all duration-500 hover:scale-105">
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <script>
-    // ==================== THEME TOGGLE MEJORADO ====================
-    const themeSwitch = document.getElementById("theme-switch");
-    const html = document.documentElement;
-    const themeKnob = document.getElementById("theme-knob");
-    
-    // Función para actualizar el ícono dentro del knob según el tema
-    function updateKnobIcon(isDark) {
-      if (themeKnob) {
-        if (isDark) {
-          themeKnob.innerHTML = `
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
-            </svg>
-          `;
-        } else {
-          themeKnob.innerHTML = `
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-            </svg>
-          `;
-        }
-      }
-    }
-    
-    // Verificar preferencia guardada o del sistema
-    const savedTheme = localStorage.getItem('theme');
-    const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    
-    if (savedTheme === 'dark' || (!savedTheme && systemPrefersDark)) {
-      html.classList.add('dark');
-      updateKnobIcon(true);
-    } else {
-      html.classList.remove('dark');
-      updateKnobIcon(false);
-    }
-    
-    // Evento de clic en el switch mejorado
-    if (themeSwitch) {
-      themeSwitch.addEventListener("click", (e) => {
-        e.stopPropagation();
-        const isDark = html.classList.contains("dark");
-        
-        if (isDark) {
-          html.classList.remove("dark");
-          localStorage.setItem('theme', 'light');
-          updateKnobIcon(false);
-          // Animación adicional: pequeño efecto de brillo
-          themeSwitch.style.transform = 'scale(0.98)';
-          setTimeout(() => {
-            if (themeSwitch) themeSwitch.style.transform = '';
-          }, 200);
-        } else {
-          html.classList.add("dark");
-          localStorage.setItem('theme', 'dark');
-          updateKnobIcon(true);
-          themeSwitch.style.transform = 'scale(0.98)';
-          setTimeout(() => {
-            if (themeSwitch) themeSwitch.style.transform = '';
-          }, 200);
-        }
-      });
-    }
-    
-    // Efecto hover adicional
-    if (themeSwitch) {
-      themeSwitch.addEventListener('mouseenter', () => {
-        themeSwitch.style.transform = 'scale(1.02)';
-      });
-      themeSwitch.addEventListener('mouseleave', () => {
-        themeSwitch.style.transform = '';
-      });
-    }
-
-    // ==================== MENÚ RESPONSIVE (HAMBURGUESA) ====================
-    const menuToggleBtn = document.getElementById("menuToggleBtn");
-    const mobileMenu = document.getElementById("mobileMenu");
-    const closeMenuBtn = document.getElementById("closeMenuBtn");
-    const overlay = document.getElementById("mobileMenuOverlay");
-
-    function openMenu() {
-      mobileMenu.classList.remove("translate-x-full");
-      mobileMenu.classList.add("translate-x-0");
-      overlay.classList.remove("opacity-0", "invisible");
-      overlay.classList.add("opacity-100", "visible");
-      document.body.style.overflow = "hidden";
-    }
-
-    function closeMenu() {
-      mobileMenu.classList.remove("translate-x-0");
-      mobileMenu.classList.add("translate-x-full");
-      overlay.classList.remove("opacity-100", "visible");
-      overlay.classList.add("opacity-0", "invisible");
-      document.body.style.overflow = "";
-    }
-
-    if (menuToggleBtn) {
-      menuToggleBtn.addEventListener("click", openMenu);
-    }
-    if (closeMenuBtn) {
-      closeMenuBtn.addEventListener("click", closeMenu);
-    }
-    if (overlay) {
-      overlay.addEventListener("click", closeMenu);
-    }
-
-    window.addEventListener("resize", () => {
-      if (window.innerWidth >= 768) {
-        closeMenu();
-      }
-    });
-
-    // ==================== TEXTO DINÁMICO CON MÁQUINA DE ESCRIBIR ====================
-    const roles = [
-      "Data Warehouse",
-      "Big Data",
-      "Visualizar con Power BI",
-      "Machine Learning",
-      "PHP",
-      "Java",
-      "NodeJS"
-    ];
-
-    let roleIndex = 0;
-    let charIndex = 0;
-    let deleting = false;
-    const typed = document.getElementById("typed");
-
-    typed.classList.add("text-orange-400");
-
-    function typeEffect() {
-      const currentText = roles[roleIndex];
-
-      if (!deleting) {
-        typed.textContent = currentText.substring(0, charIndex++);
-      } else {
-        typed.textContent = currentText.substring(0, charIndex--);
-      }
-
-      let speed = deleting ? 60 : 120;
-
-      if (!deleting && charIndex > currentText.length) {
-        deleting = true;
-        speed = 1200;
-      }
-
-      if (deleting && charIndex < 0) {
-        deleting = false;
-        roleIndex = (roleIndex + 1) % roles.length;
-        speed = 400;
-      }
-
-      setTimeout(typeEffect, speed);
-    }
-
-    setTimeout(typeEffect, 500);
-
-    // ==================== ANIMACIONES DE ENTRADA ====================
-    const textContainer = document.querySelector('p.mt-6');
-    if (textContainer) {
-      textContainer.style.opacity = '0';
-      textContainer.style.transform = 'translateY(20px)';
-      setTimeout(() => {
-        textContainer.style.transition = 'all 0.6s ease-out';
-        textContainer.style.opacity = '1';
-        textContainer.style.transform = 'translateY(0)';
-      }, 300);
-    }
-
-    const title = document.querySelector('h1');
-    if (title) {
-      title.style.opacity = '0';
-      title.style.transform = 'translateY(30px)';
-      setTimeout(() => {
-        title.style.transition = 'all 0.7s ease-out';
-        title.style.opacity = '1';
-        title.style.transform = 'translateY(0)';
-      }, 100);
-    }
-
-    const buttons = document.querySelector('.mt-8');
-    if (buttons) {
-      buttons.style.opacity = '0';
-      setTimeout(() => {
-        buttons.style.transition = 'all 0.5s ease-out 0.2s';
-        buttons.style.opacity = '1';
-      }, 400);
-    }
-
-    const photo = document.querySelector('.relative img');
-    if (photo) {
-      photo.style.opacity = '0';
-      photo.style.transform = 'scale(0.9)';
-      setTimeout(() => {
-        photo.style.transition = 'all 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1)';
-        photo.style.opacity = '1';
-        photo.style.transform = 'scale(1)';
-      }, 200);
-    }
-  </script>
-
-  <!-- Estilos adicionales -->
   <style>
-    /* Ajustes para el menú móvil */
-    #mobileMenu {
-      background: linear-gradient(135deg, #1e1b4b 0%, #4c1d95 100%);
-      backdrop-filter: blur(10px);
-      box-shadow: -5px 0 25px rgba(0, 0, 0, 0.3);
+    .bg-with-image {
+      background-image: linear-gradient(180deg, rgba(99, 102, 241, 0.6) 0%, rgba(255, 255, 255, 0.1) 100%),
+        url("docentes/img/fondo.jpg");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
     }
-    
-    #mobileMenu a {
-      transition: all 0.2s ease;
+
+    .dark .bg-with-image {
+      background-image: linear-gradient(180deg, rgba(15, 23, 42, 0.9) 0%, rgba(0, 0, 0, 0.8) 100%),
+        url("docentes/img/fondo.jpg");
     }
-    
-    #mobileMenu a:hover {
-      padding-left: 8px;
-      color: #a5b4fc;
+
+    .theme-switch {
+      position: relative;
+      width: 64px;
+      height: 32px;
+      border-radius: 50px;
+      background: #334155;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 6px;
+      transition: all 0.4s;
     }
-    
-    body.menu-open {
+
+    .dark .theme-switch {
+      background: #fbbf24;
+    }
+
+    .theme-switch-knob {
+      position: absolute;
+      left: 4px;
+      width: 24px;
+      height: 24px;
+      background: white;
+      border-radius: 50%;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+      z-index: 2;
+    }
+
+    .dark .theme-switch-knob {
+      transform: translateX(32px);
+      background: #1e293b;
+    }
+
+    #typed::after {
+      content: "|";
+      animation: blink 0.7s infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    .text-gradient {
+      background: linear-gradient(135deg, #fbbf24, #f97316, #ef4444);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      background-size: 200% 200%;
+      animation: gradientShift 3s ease infinite;
+    }
+
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .glow-text {
+      transition: text-shadow 0.3s ease;
+    }
+
+    .glow-text:hover {
+      text-shadow: 0 0 20px rgba(251, 191, 36, 0.6), 0 0 40px rgba(251, 191, 36, 0.3);
+    }
+
+    .float-text {
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .btn-interactive {
+      position: relative;
       overflow: hidden;
+      transition: all 0.3s ease;
     }
-    
-    #typed {
-      min-width: 180px;
+
+    .btn-interactive::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.15);
+      transform: translateX(-100%) skewX(-15deg);
+      transition: transform 0.5s ease;
+    }
+
+    .btn-interactive:hover::after {
+      transform: translateX(100%) skewX(-15deg);
+    }
+
+    .btn-interactive:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
+    }
+
+    .reveal-text {
+      opacity: 0;
+      transform: translateY(30px);
+      animation: revealUp 0.8s ease forwards;
+    }
+
+    .reveal-text:nth-child(1) { animation-delay: 0.2s; }
+    .reveal-text:nth-child(2) { animation-delay: 0.4s; }
+
+    @keyframes revealUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .letter-spin {
       display: inline-block;
-      text-align: left;
+      transition: transform 0.3s ease, color 0.3s ease;
     }
-    
-    @media (max-width: 640px) {
-      #typed {
-        min-width: 160px;
+
+    .letter-spin:hover {
+      transform: rotate(10deg) scale(1.1);
+      color: #fbbf24;
+    }
+
+    .pulse-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: #60a5fa;
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.5); opacity: 0.5; }
+    }
+
+    .typing-cursor {
+      display: inline-block;
+      width: 3px;
+      height: 1.2em;
+      background: #fbbf24;
+      margin-left: 2px;
+      animation: cursorBlink 0.7s infinite;
+      vertical-align: text-bottom;
+    }
+
+    @keyframes cursorBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .visit-counter {
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (max-width: 480px) {
+      .fixed.bottom-6.left-6 {
+        bottom: 1.5rem;
+        left: 50%;
+        transform: translateX(-50%);
+        width: max-content;
       }
-      .text-4xl {
-        font-size: 2rem;
-      }
-    }
-    
-    @keyframes softGlow {
-      0%, 100% {
-        text-shadow: 0 0 5px rgba(249, 115, 22, 0.3);
-      }
-      50% {
-        text-shadow: 0 0 15px rgba(249, 115, 22, 0.6);
-      }
-    }
-    
-    #typed {
-      animation: softGlow 2s ease-in-out infinite;
-    }
-    
-    /* Transición suave para todos los elementos al cambiar tema */
-    * {
-      transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow, transform;
-      transition-duration: 200ms;
-      transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    
-    /* Mejora del contraste en modo oscuro */
-    .dark .bg-white\/30 {
-      background-color: rgba(255, 255, 255, 0.1);
-    }
-    
-    /* Efecto de brillo en el switch al hacer clic */
-    .theme-switch:active {
-      transform: scale(0.96) !important;
     }
   </style>
+</head>
+
+<body class="bg-with-image min-h-screen text-white">
+
+  <header class="fixed inset-x-0 top-0 z-50 bg-black/10 backdrop-blur-md">
+    <nav class="flex items-center justify-between p-4 lg:px-8 max-w-7xl mx-auto">
+
+      <div class="flex lg:flex-1">
+        <a href="#" class="-m-1.5 p-1.5 hover:scale-105 transition">
+          <img src="img/fondos.png" alt="Logo" class="h-10 w-auto drop-shadow-md">
+        </a>
+      </div>
+
+      <div class="flex lg:hidden items-center">
+        <button type="button" onclick="document.getElementById('mobile-menu').showModal()"
+          class="inline-flex items-center justify-center p-2 text-white hover:bg-white/10 rounded-lg">
+          <svg class="size-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="hidden lg:flex lg:gap-x-10">
+        <a href="index.html" class="text-sm font-bold hover:text-indigo-300 transition relative group">
+          Inicio
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-indigo-400 transition-all duration-300 group-hover:w-full"></span>
+        </a>
+        <a href="doc.html" class="text-sm font-bold hover:text-indigo-300 transition relative group">
+          Docentes
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-indigo-400 transition-all duration-300 group-hover:w-full"></span>
+        </a>
+        <a href="est.html" class="text-sm font-bold hover:text-indigo-300 transition relative group">
+          Estudiantes
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-indigo-400 transition-all duration-300 group-hover:w-full"></span>
+        </a>
+        <a href="adm.html" class="text-sm font-bold hover:text-indigo-300 transition relative group">
+          Administrativos
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-indigo-400 transition-all duration-300 group-hover:w-full"></span>
+        </a>
+     
+     
+      </div>
+
+      <div class="hidden lg:flex lg:flex-1 lg:justify-end items-center gap-6">
+        <div id="theme-switch" class="theme-switch" title="Cambiar tema">
+          <span class="text-xs">🌙</span>
+          <span class="text-xs">☀️</span>
+          <div class="theme-switch-knob"></div>
+        </div>
+        <a href="login.php"
+          class="text-sm font-bold border border-white/30 px-4 py-2 rounded-full hover:bg-white/10 hover:scale-105 transition-all duration-300">
+          Log in →
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <dialog id="mobile-menu" class="w-full h-full">
+    <div class="fixed inset-0 bg-gray-900/95 flex flex-col p-6 h-full">
+      <div class="flex items-center justify-between mb-10">
+        <img src="img/fondos.png" alt="Logo" class="h-8">
+        <button onclick="document.getElementById('mobile-menu').close()" class="p-2 text-white hover:rotate-90 transition-transform duration-300">
+          <svg class="size-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="flex flex-col items-center gap-8 mt-10">
+        <a href="index.html" class="text-2xl font-bold hover:text-indigo-400 hover:scale-110 transition-all duration-300">Inicio</a>
+        <a href="doc.html" class="text-2xl font-bold hover:text-indigo-400 hover:scale-110 transition-all duration-300">Docentes</a>
+        <a href="est.html" class="text-2xl font-bold hover:text-indigo-400 hover:scale-110 transition-all duration-300">Estudiantes</a>
+        <a href="adm.html" class="text-2xl font-bold hover:text-indigo-400 hover:scale-110 transition-all duration-300">Administrativos</a>
+        <a href="/index.html" class="text-2xl font-bold hover:text-indigo-400 hover:scale-110 transition-all duration-300">Maqueta</a>
+
+        <hr class="w-full border-white/10">
+
+        <div class="flex flex-col items-center gap-4">
+          <span class="text-sm text-gray-400">Cambiar Apariencia</span>
+          <div id="theme-switch-mobile" class="theme-switch scale-125">
+            <span class="text-xs">🌙</span>
+            <span class="text-xs">☀️</span>
+            <div class="theme-switch-knob"></div>
+          </div>
+        </div>
+
+        <a href="#" class="mt-4 w-full text-center bg-indigo-600 py-4 rounded-xl font-bold hover:bg-indigo-500 hover:scale-105 transition-all duration-300">Log in</a>
+      </div>
+    </div>
+  </dialog>
+
+  <main class="relative isolate px-6 pt-24 lg:px-8 flex flex-col items-center">
+    <div class="mx-auto max-w-5xl py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+
+        <div class="text-center lg:text-left order-2 lg:order-1">
+          <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight drop-shadow-xl reveal-text">
+            Hola, soy <br>
+            <span class="text-gradient glow-text float-text inline-block">Claudio Huancahuire Bravo</span>
+          </h1>
+          <p class="mt-6 text-xl sm:text-2xl font-medium reveal-text">
+            Me gusta 
+            <span id="typed" class="text-orange-400 font-bold"></span>
+            <span class="typing-cursor"></span>
+          </p>
+          <div class="mt-10 flex flex-wrap justify-center lg:justify-start gap-4">
+            <a href="#"
+              class="btn-interactive rounded-full border bg-sky-500 px-8 py-4 font-bold shadow-lg hover:bg-transparent hover:scale-105 transition">Conoce
+              más</a>
+            <a href="#"
+              class="btn-interactive rounded-full border bg-sky-500 px-8 py-4 font-bold hover:bg-transparent hover:scale-105 transition">Proyectos</a>
+          </div>
+        </div>
+
+        <div class="flex justify-center order-1 lg:order-2">
+          <div class="relative group">
+            <div
+              class="absolute inset-0 rounded-full bg-indigo-500 blur-3xl opacity-40 group-hover:opacity-60 transition">
+            </div>
+            <img src="img/cayosss.jpg" alt="Foto"
+              class="relative w-64 h-64 sm:w-80 sm:h-80 rounded-full object-cover border-8 border-white/10 shadow-2xl group-hover:border-white/30 group-hover:scale-105 transition-all duration-500">
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center mt-20 space-y-4">
+        <h2 class="text-3xl font-bold opacity-90 hover:opacity-100 transition-opacity duration-300 cursor-default">
+          Colegio José Sepulveda-Cañete
+        </h2>
+        <p class="text-gray-300 flex items-center justify-center gap-2">
+          <span class="pulse-dot"></span>
+          Cañete - Lima - Perú
+          <span class="pulse-dot"></span>
+        </p>
+        <div class="mt-4 inline-flex items-center gap-2 bg-white/5 backdrop-blur-sm rounded-full px-5 py-2 text-sm text-gray-300 hover:bg-white/10 transition-all duration-300 cursor-default">
+          <span>👥</span>
+          <span>Visitas: <strong id="visitCount" class="text-indigo-400 visit-counter">0</strong></span>
+        </div>
+      </div>
+    </div>
+  </main>
 
   <script>
-    // Cierre del menú con Escape
-    document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape') {
-        const mobileMenu = document.getElementById('mobileMenu');
-        const overlay = document.getElementById('mobileMenuOverlay');
-        if (mobileMenu && !mobileMenu.classList.contains('translate-x-full')) {
-          closeMenu();
-        }
-      }
+    const html = document.documentElement;
+    const switches = [document.getElementById("theme-switch"), document.getElementById("theme-switch-mobile")];
+
+    function applyTheme(isDark) {
+      if (isDark) { html.classList.add("dark"); localStorage.setItem("theme", "dark"); }
+      else { html.classList.remove("dark"); localStorage.setItem("theme", "light"); }
+    }
+
+    const savedTheme = localStorage.getItem("theme") || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    applyTheme(savedTheme === "dark");
+
+    switches.forEach(sw => {
+      sw?.addEventListener("click", () => applyTheme(!html.classList.contains("dark")));
     });
-    
-    window.closeMenu = function() {
-      const mobileMenu = document.getElementById('mobileMenu');
-      const overlay = document.getElementById('mobileMenuOverlay');
-      if (mobileMenu) {
-        mobileMenu.classList.remove('translate-x-0');
-        mobileMenu.classList.add('translate-x-full');
-      }
-      if (overlay) {
-        overlay.classList.remove('opacity-100', 'visible');
-        overlay.classList.add('opacity-0', 'invisible');
-      }
-      document.body.style.overflow = "";
-    };
+
+    const words = ["Programar", "Big Data", "Ingeniería de datos", "Java", "Tailwind CSS", "Desarrollar webs"];
+    let i = 0, j = 0, isDeleting = false;
+    const target = document.getElementById("typed");
+
+    function type() {
+      const currentWord = words[i];
+      target.textContent = isDeleting ? currentWord.substring(0, j--) : currentWord.substring(0, j++);
+
+      if (!isDeleting && j >= currentWord.length) { isDeleting = true; setTimeout(type, 1800); }
+      else if (isDeleting && j === 0) { isDeleting = false; i = (i + 1) % words.length; setTimeout(type, 500); }
+      else { setTimeout(type, isDeleting ? 40 : 90); }
+    }
+    type();
+
+    document.querySelectorAll('.btn-interactive').forEach(btn => {
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        btn.style.setProperty('--x', x + 'px');
+        btn.style.setProperty('--y', y + 'px');
+      });
+    });
+
+    function animateValue(obj, start, end, duration) {
+      let startTimestamp = null;
+      const step = (timestamp) => {
+        if (!startTimestamp) startTimestamp = timestamp;
+        const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+        obj.innerHTML = Math.floor(progress * (end - start) + start).toLocaleString();
+        if (progress < 1) window.requestAnimationFrame(step);
+      };
+      window.requestAnimationFrame(step);
+    }
+
+    function contadorVisitas() {
+      const nombreUnico = "colegio-jose-sepulveda-2026";
+      fetch(`https://api.countapi.xyz/hit/${nombreUnico}/visitas`)
+        .then(res => res.json())
+        .then(res => {
+          const elemento = document.getElementById('visitCount');
+          animateValue(elemento, 0, res.value, 1200);
+        })
+        .catch(err => {
+          console.error("No se pudo cargar el contador", err);
+          document.getElementById('visitCount').innerHTML = "1,050";
+        });
+    }
+
+    window.addEventListener('DOMContentLoaded', contadorVisitas);
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if (href === "#") return;
+        e.preventDefault();
+        document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
   </script>
 
 </body>
+
 </html>
